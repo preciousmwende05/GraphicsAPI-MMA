@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Graphics Pipeline Demo</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+canvas{
+    border:2px solid white;
+    background:black;
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas" width="900" height="600"></canvas>
+
+<script>
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let angle = 0;
+
+const sun = {
+    x:450,
+    y:300,
+    radius:40,
+    color:"yellow"
+};
+
+const earth = {
+    orbitRadius:180,
+    radius:20,
+    color:"blue"
+};
+
+const moon = {
+    orbitRadius:50,
+    radius:8,
+    color:"white"
+};
+
+function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+
+    angle += 0.01;
+
+ 
+    let earthX =
+        sun.x +
+        earth.orbitRadius * Math.cos(angle);
+
+    let earthY =
+        sun.y +
+        earth.orbitRadius * Math.sin(angle);
+
+    let moonX =
+        earthX +
+        moon.orbitRadius * Math.cos(angle * 4);
+
+    let moonY =
+        earthY +
+        moon.orbitRadius * Math.sin(angle * 4);
+
+    
+    ctx.beginPath();
+    ctx.fillStyle = sun.color;
+    ctx.arc(
+        sun.x,
+        sun.y,
+        sun.radius,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+
+    // Earth orbit
+    ctx.beginPath();
+    ctx.strokeStyle = "gray";
+    ctx.arc(
+        sun.x,
+        sun.y,
+        earth.orbitRadius,
+        0,
+        Math.PI * 2
+    );
+    ctx.stroke();
+
+    // Earth
+    ctx.beginPath();
+    ctx.fillStyle = earth.color;
+    ctx.arc(
+        earthX,
+        earthY,
+        earth.radius,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+
+    // Moon orbit
+    ctx.beginPath();
+    ctx.strokeStyle = "#444";
+    ctx.arc(
+        earthX,
+        earthY,
+        moon.orbitRadius,
+        0,
+        Math.PI * 2
+    );
+    ctx.stroke();
+
+    // Moon
+    ctx.beginPath();
+    ctx.fillStyle = moon.color;
+    ctx.arc(
+        moonX,
+        moonY,
+        moon.radius,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
